@@ -64,36 +64,64 @@ Three customer profiles were examined to understand different prediction outcome
 
 Customer profiles were compared against the average numerical feature values of churners and stayers to provide a simple interpretation of their risk predictions.
 
+### Key Observations
+
+- **High-risk customer:** Low app rating, low reading activity, shorter tenure and prolonged inactivity.
+- **Low-risk customer:** High app rating, strong reading activity, longer tenure and recent login activity.
+- **Borderline-risk customer:** A mixture of positive and less favourable customer indicators, resulting in an uncertain prediction.
+
 ## Group Fairness Evaluation
 
 Model performance was evaluated across regions and subscription plans using recall and false-positive rate.
 
+### Overall Model Performance
+
+| Metric | Value |
+|---|---:|
+| Group Size | 160 |
+| True Positives (TP) | 34 |
+| False Negatives (FN) | 15 |
+| False Positives (FP) | 32 |
+| True Negatives (TN) | 79 |
+| Recall | 0.694 |
+| False Positive Rate | 0.288 |
+
 ### Region-wise Results
 
-| Region | Group Size | Recall | False Positive Rate |
-|---|---:|---:|---:|
-| East | 46 | 0.600 | 0.194 |
-| North | 37 | 0.867 | 0.273 |
-| South | 36 | 0.800 | 0.419 |
-| West | 41 | 0.571 | 0.259 |
+| Region | Group Size | TP | FN | FP | TN | Recall | False Positive Rate |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| East | 46 | 9 | 6 | 6 | 25 | 0.600 | 0.194 |
+| North | 37 | 13 | 2 | 6 | 16 | 0.867 | 0.273 |
+| South | 36 | 4 | 1 | 13 | 18 | 0.800 | 0.419 |
+| West | 41 | 8 | 6 | 7 | 20 | 0.571 | 0.259 |
 
 ### Plan-wise Results
 
-| Plan | Group Size | Recall | False Positive Rate |
-|---|---:|---:|---:|
-| Basic | 72 | 0.710 | 0.341 |
-| Premium | 37 | 0.500 | 0.129 |
-| Standard | 51 | 0.750 | 0.359 |
+| Plan | Group Size | TP | FN | FP | TN | Recall | False Positive Rate |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Basic | 72 | 22 | 9 | 14 | 27 | 0.710 | 0.341 |
+| Premium | 37 | 3 | 3 | 4 | 27 | 0.500 | 0.129 |
+| Standard | 51 | 9 | 3 | 14 | 25 | 0.750 | 0.359 |
 
 ### Key Observations
 
-- North recorded the highest region-wise recall.
-- West recorded the lowest region-wise recall.
-- South had the highest region-wise false-positive rate.
-- Standard had the highest plan-wise recall.
-- Premium had the lowest plan-wise recall and false-positive rate.
+- North recorded the highest region-wise recall (0.867).
+- West recorded the lowest region-wise recall (0.571).
+- South had the highest region-wise false-positive rate (0.419).
+- Standard had the highest plan-wise recall (0.750).
+- Premium had the lowest plan-wise recall (0.500) and false-positive rate (0.129).
+- The overall model recall was 0.694, with a false-positive rate of 0.288.
 
-These differences indicate that model performance varies across customer segments. However, the relatively small group sizes mean that the results should be interpreted cautiously.
+These differences indicate that model performance varies across customer segments. However, the relatively small group sizes mean that the results should be interpreted cautiously. They do not independently establish model bias or unfair treatment.
+
+## Recommendations and Proposed Improvement
+
+- Collect more representative customer data across all regions and subscription plans.
+- Monitor group-wise recall and false-positive rates regularly.
+- Review and tune the prediction threshold if substantial performance differences persist.
+- Validate any model changes to ensure improvements for one group do not negatively affect another.
+
+**Proposed Improvement:** Expand the dataset with more representative customer records and introduce regular group-wise performance monitoring to identify and address potential disparities in model predictions.
 
 ## Technologies Used
 
@@ -104,6 +132,12 @@ These differences indicate that model performance varies across customer segment
 - Matplotlib
 - Google Colab
 - GitHub
+
+## Conclusion
+
+This project extends customer churn prediction beyond model performance by examining feature importance, individual customer predictions and performance across different customer groups.
+
+The analysis highlights the importance of model transparency, explainability and fairness monitoring when developing machine learning solutions for customer retention.
 
 ## Disclaimer
 
